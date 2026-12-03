@@ -1,0 +1,30 @@
+# Levanta la app completa: backend Flask (API) + frontend estático servido por nginx.
+#   docker compose up --build        ->  http://localhost:8080
+# nginx reenvía /api/ al backend, así que el navegador usa un solo origen (sin CORS).
+services:
+  backend:
+    build: ./backend
+    environment:
+      PORT: "5000"
+      CORS_ORIGINS: "*"
+    expose:
+      - "5000"
+    # Descomenta para usar la API también desde fuera de nginx (http://localhost:5000/api)
+    # ports:
+    #   - "5000:5000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.build_opener(u.ProxyHandler({})).open('http://localhost:5000/api/salud', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "${PUERTO_WEB:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped

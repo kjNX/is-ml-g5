@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PAES M1 · Modelos</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="barra">
+    <div class="marca">
+      <strong>PAES M1</strong>
+      <span>Predicción del puntaje de Matemática 1</span>
+    </div>
+    <nav class="paginas" id="paginas" aria-label="Páginas">
+      <a href="#prediccion" data-pagina="prediccion">Predicciones</a>
+      <a href="#optimizacion" data-pagina="optimizacion">Métodos de optimización</a>
+    </nav>
+    <span class="sutil api">API: <span id="api-url"></span></span>
+  </header>
+  <div id="aviso" class="aviso" role="alert" hidden></div>
+
+  <!-- ===================== Página 1: predicciones ===================== -->
+  <div class="cuerpo pagina" id="pagina-prediccion">
+    <button class="asa-cajon" aria-controls="lateral" aria-expanded="false" title="Mostrar u ocultar los datos del estudiante (o arrastra desde el borde izquierdo)">
+      <span>Datos del estudiante</span>
+    </button>
+    <aside class="lateral" id="lateral" aria-label="Datos del estudiante">
+      <section class="tarjeta">
+        <div class="fila-titulo">
+          <h2>Datos del estudiante</h2>
+          <div class="herramientas">
+            <button id="btn-restablecer" class="enlace" hidden>Restablecer</button>
+            <button class="cerrar-cajon" title="Ocultar (Esc)" aria-label="Ocultar panel">‹ Ocultar</button>
+          </div>
+        </div>
+        <p class="sutil" style="margin:0 0 6px">Elige un ejemplo o edita cualquier variable: la API recalcula la predicción al instante.</p>
+        <div class="fila-titulo" style="margin:8px 0 4px"><h2 style="font-size:11.5px">Ejemplos representativos</h2></div>
+        <div id="ejemplos" class="ejemplos"></div>
+        <div class="selector-instancia">
+          <button id="btn-ant" title="Anterior" aria-label="Estudiante anterior">‹</button>
+          <select id="sel-instancia" aria-label="Estudiante de test"></select>
+          <button id="btn-sig" title="Siguiente" aria-label="Estudiante siguiente">›</button>
+          <button id="btn-azar" title="Estudiante al azar">Azar</button>
+        </div>
+        <p class="sutil" id="info-muestra" style="margin:4px 0 8px"></p>
+        <form id="formulario" autocomplete="off" onsubmit="return false"></form>
+      </section>
+
+      <section class="tarjeta">
+        <div class="fila-titulo"><h2>Predicción de cada modelo</h2></div>
+        <div id="predicciones" class="predicciones"></div>
+      </section>
+    </aside>
+
+    <section class="panel-modelos" aria-label="Modelos">
+      <nav id="pestanas" class="pestanas" role="tablist" aria-label="Modelos"></nav>
+      <main id="vista" class="vista" role="tabpanel"></main>
+    </section>
+  </div>
+
+  <!-- ===================== Página 2: métodos de optimización ===================== -->
+  <div class="cuerpo pagina" id="pagina-optimizacion" hidden>
+    <button class="asa-cajon" aria-controls="lateral-opt" aria-expanded="false" title="Mostrar u ocultar la selección de optimizador y modelo (o arrastra desde el borde izquierdo)">
+      <span>Optimizador y modelo</span>
+    </button>
+    <aside class="lateral" id="lateral-opt" aria-label="Optimizador y modelo">
+      <section class="tarjeta">
+        <div class="fila-titulo"><h2>Búsqueda de hiperparámetros</h2>
+          <button class="cerrar-cajon" title="Ocultar (Esc)" aria-label="Ocultar panel">‹ Ocultar</button></div>
+        <form id="form-opt" class="form-opt" autocomplete="off" onsubmit="return false">
+          <label for="opt-sampler">Optimizador</label>
+          <select id="opt-sampler"></select>
+          <label for="opt-modelo">Modelo</label>
+          <select id="opt-modelo"></select>
+        </form>
+        <p class="sutil" id="opt-cv" style="margin:10px 0 0"></p>
+      </section>
+      <section class="tarjeta">
+        <div class="fila-titulo"><h2>Los tres optimizadores en este modelo</h2></div>
+        <div id="opt-comparacion"></div>
+      </section>
+    </aside>
+    <main id="vista-opt" class="vista"></main>
+  </div>
+
+  <div id="velo" class="velo" aria-hidden="true"></div>
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+
+  <script src="vendor/d3.v7.9.0.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/nucleo.js"></script>
+  <script src="js/xai.js"></script>
+  <script src="js/visor_arbol.js"></script>
+  <script src="js/vistas/arboles.js"></script>
+  <script src="js/vistas/lineales.js"></script>
+  <script src="js/vistas/ann.js"></script>
+  <script src="js/optimizacion.js"></script>
+  <script>App.iniciar();</script>
+</body>
+</html>

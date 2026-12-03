@@ -1,0 +1,251 @@
+{
+  "metodo_hiperparametros": "Optuna (Grid, TPE, NSGA-II): el de menor RMSE en CV",
+  "estimadores": [
+    {
+      "id": "poisson",
+      "nombre": "Poisson",
+      "familia": "glm",
+      "transformer": "ss",
+      "sampler": "Grid",
+      "params": {
+        "alpha": 1e-05
+      },
+      "metricas_test": {
+        "rmse": 97.538,
+        "mae": 77.177,
+        "r2": 0.546
+      },
+      "n_train": 181623,
+      "fit_s": 1.0
+    },
+    {
+      "id": "gamma",
+      "nombre": "Gamma",
+      "familia": "glm",
+      "transformer": "basic",
+      "sampler": "Grid",
+      "params": {
+        "alpha": 1e-06
+      },
+      "metricas_test": {
+        "rmse": 97.628,
+        "mae": 77.23,
+        "r2": 0.545
+      },
+      "n_train": 181623,
+      "fit_s": 1.1
+    },
+    {
+      "id": "linear",
+      "nombre": "Lineal",
+      "familia": "lineal",
+      "transformer": "ss",
+      "sampler": "Grid",
+      "params": {
+        "fit_intercept": true,
+        "positive": false
+      },
+      "metricas_test": {
+        "rmse": 98.794,
+        "mae": 78.471,
+        "r2": 0.534
+      },
+      "n_train": 181623,
+      "fit_s": 1.0
+    },
+    {
+      "id": "sgd",
+      "nombre": "SGD",
+      "familia": "lineal",
+      "transformer": "ss",
+      "sampler": "Grid",
+      "params": {
+        "penalty": "elasticnet",
+        "alpha": 0.0001,
+        "learning_rate": "adaptive"
+      },
+      "metricas_test": {
+        "rmse": 98.867,
+        "mae": 78.546,
+        "r2": 0.533
+      },
+      "n_train": 181623,
+      "fit_s": 3.3
+    },
+    {
+      "id": "lasso",
+      "nombre": "Lasso",
+      "familia": "lineal",
+      "transformer": "ss",
+      "sampler": "Grid",
+      "params": {
+        "alpha": 0.01
+      },
+      "metricas_test": {
+        "rmse": 98.827,
+        "mae": 78.515,
+        "r2": 0.534
+      },
+      "n_train": 181623,
+      "fit_s": 8.8
+    },
+    {
+      "id": "linear_svr",
+      "nombre": "LinearSVR",
+      "familia": "lineal",
+      "transformer": "ss",
+      "sampler": "TPE",
+      "params": {
+        "C": 100.0,
+        "epsilon": 0.1
+      },
+      "metricas_test": {
+        "rmse": 98.801,
+        "mae": 78.523,
+        "r2": 0.534
+      },
+      "n_train": 181623,
+      "fit_s": 2.7
+    },
+    {
+      "id": "arbol",
+      "nombre": "Árbol de decisión",
+      "familia": "arbol",
+      "transformer": "mas",
+      "sampler": "Grid",
+      "params": {
+        "max_depth": 24,
+        "min_samples_leaf": 50
+      },
+      "metricas_test": {
+        "rmse": 99.046,
+        "mae": 77.6,
+        "r2": 0.532
+      },
+      "n_train": 181623,
+      "fit_s": 2.4
+    },
+    {
+      "id": "random_forest",
+      "nombre": "Random Forest",
+      "familia": "bosque",
+      "transformer": "rs",
+      "sampler": "Grid",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 16,
+        "min_samples_leaf": 10
+      },
+      "metricas_test": {
+        "rmse": 95.166,
+        "mae": 74.692,
+        "r2": 0.568
+      },
+      "n_train": 181623,
+      "fit_s": 30.1
+    },
+    {
+      "id": "adaboost",
+      "nombre": "AdaBoost",
+      "familia": "adaboost",
+      "transformer": "rs",
+      "sampler": "Grid",
+      "params": {
+        "n_estimators": 200,
+        "learning_rate": 0.05,
+        "max_depth": 8
+      },
+      "metricas_test": {
+        "rmse": 96.876,
+        "mae": 77.134,
+        "r2": 0.552
+      },
+      "n_train": 181623,
+      "fit_s": 229.0
+    },
+    {
+      "id": "xgboost",
+      "nombre": "XGBoost",
+      "familia": "boosting",
+      "transformer": "mas",
+      "sampler": "NSGA-II",
+      "params": {
+        "n_estimators": 300,
+        "learning_rate": 0.03,
+        "max_depth": 4,
+        "subsample": 0.8
+      },
+      "metricas_test": {
+        "rmse": 94.682,
+        "mae": 74.416,
+        "r2": 0.572
+      },
+      "n_train": 181623,
+      "fit_s": 2.6
+    },
+    {
+      "id": "lightgbm",
+      "nombre": "LightGBM",
+      "familia": "boosting",
+      "transformer": "ss",
+      "sampler": "TPE",
+      "params": {
+        "n_estimators": 300,
+        "learning_rate": 0.03,
+        "num_leaves": 31,
+        "min_child_samples": 50
+      },
+      "metricas_test": {
+        "rmse": 94.166,
+        "mae": 73.907,
+        "r2": 0.577
+      },
+      "n_train": 181623,
+      "fit_s": 3.4
+    },
+    {
+      "id": "catboost",
+      "nombre": "CatBoost",
+      "familia": "boosting",
+      "clase": "catboost_nativo",
+      "transformer": "nativo (sin ColumnTransformer)",
+      "sampler": "TPE",
+      "params": {
+        "iterations": 1000,
+        "learning_rate": 0.05,
+        "depth": 6
+      },
+      "metricas_test": {
+        "rmse": 93.969,
+        "mae": 73.767,
+        "r2": 0.578
+      },
+      "n_train": 181623,
+      "fit_s": 92.3
+    },
+    {
+      "id": "ann",
+      "nombre": "ANN (Keras)",
+      "familia": "ann",
+      "transformer": "rs",
+      "sampler": "TPE",
+      "params": {
+        "model_kwargs": {
+          "hidden_layers": [
+            64,
+            32
+          ],
+          "dropout": 0.2,
+          "learning_rate": 0.003
+        }
+      },
+      "metricas_test": {
+        "rmse": 94.72,
+        "mae": 74.89,
+        "r2": 0.572
+      },
+      "n_train": 181623,
+      "fit_s": 28.4
+    }
+  ]
+}
